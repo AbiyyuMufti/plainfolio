@@ -19,11 +19,12 @@ export type Entry = {
 export const profile = {
   name: 'Muhammad Abiyyu Mufti Hanif',
   shortName: 'Abiyyu Mufti',
-  headline: 'I build control, robotics and industrial IoT systems.',
+  headline: 'Control, robotics and industrial IoT',
   intro:
     'Mechatronics engineer from Bandung, Indonesia, with an Erasmus Mundus master’s degree and seven years of study in Germany, Russia and France. I now lead industrial data projects at CAD-\u2060IT Consultants.',
   interest:
     'My research interest is multi-robot systems: applying advanced control on real robots, and making many robots and connected devices communicate and work together.',
+  photo: { src: 'images/mufti.jpg', alt: 'Portrait of Muhammad Abiyyu Mufti Hanif' } satisfies Image,
   links: [
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/muhammad-abiyyu-mufti-hanif' },
     { label: 'GitHub', href: 'https://github.com/AbiyyuMufti' },

@@ -95,7 +95,10 @@ export default function App() {
           </nav>
         </header>
         <div className="wrap hero-text">
-          <p className="name">{profile.name}</p>
+          <div className="identity">
+            <img src={asset(profile.photo.src)} alt={profile.photo.alt} width={112} height={112} />
+            <p className="name">{profile.name}</p>
+          </div>
           <h1>{profile.headline}</h1>
           <p className="intro">{profile.intro}</p>
           <p className="actions">

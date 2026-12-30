@@ -36,8 +36,10 @@ main :focus-visible { outline-color: var(--navy); }
 nav { display: flex; flex-wrap: wrap; gap: 0 22px; }
 nav a { color: var(--ice); }
 .hero-text { padding-top: 56px; padding-bottom: 88px; }
+.identity { display: flex; align-items: center; gap: 20px; }
+.identity img { width: 112px; height: 112px; border-radius: 50%; }
 .name { color: var(--yellow); font-weight: 600; }
-h1 { font-size: clamp(2.3rem, 5vw, 3.7rem); font-weight: 750; letter-spacing: -0.025em; line-height: 1.03; max-width: 15em; margin: 14px 0 22px; }
+h1 { font-size: clamp(2.3rem, 5vw, 3.7rem); font-weight: 750; letter-spacing: -0.025em; line-height: 1.03; max-width: 15em; margin: 26px 0 22px; }
 .intro { color: var(--ice); max-width: 34em; }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
 .actions a { padding: 10px 20px; border: 1.5px solid var(--ice); border-radius: 6px; font-weight: 600; text-decoration: none; }
@@ -81,6 +83,8 @@ footer .actions { font-size: 1rem; margin-top: 18px; }
 
 @media (max-width: 480px) {
   .bar { padding-top: 12px; padding-bottom: 8px; }
+  .identity { gap: 16px; }
+  .identity img { width: 88px; height: 88px; }
   nav { width: 100%; justify-content: space-between; gap: 0 8px; font-size: 0.94rem; }
 }
 
