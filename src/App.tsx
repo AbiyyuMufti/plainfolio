@@ -1,4 +1,3 @@
-import Formation from './Formation'
 import {
   earlierRoles,
   education,
@@ -95,20 +94,17 @@ export default function App() {
             ))}
           </nav>
         </header>
-        <div className="wrap hero-grid">
-          <div>
-            <p className="name">{profile.name}</p>
-            <h1>{profile.headline}</h1>
-            <p className="intro">{profile.intro}</p>
-            <p className="actions">
-              {profile.links.map((link) => (
-                <a key={link.href} href={link.href}>
-                  {link.label}
-                </a>
-              ))}
-            </p>
-          </div>
-          <Formation />
+        <div className="wrap hero-text">
+          <p className="name">{profile.name}</p>
+          <h1>{profile.headline}</h1>
+          <p className="intro">{profile.intro}</p>
+          <p className="actions">
+            {profile.links.map((link) => (
+              <a key={link.href} href={link.href}>
+                {link.label}
+              </a>
+            ))}
+          </p>
         </div>
       </div>
 
