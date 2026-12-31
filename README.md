@@ -8,6 +8,7 @@ Live at https://abiyyumufti.github.io/plainfolio/ once GitHub Pages is on.
 - **Text:** everything is in `src/content.ts`.
 - **Pictures:** put the file in `public/images/`, then add it to a project in `src/content.ts`:
   `images: [{ src: 'images/blimp.jpg', alt: 'The blimp in flight' }]`
+- **Large projects:** the `featured` list. Its order is the order on the page; `facts`, `story` and `video` are optional.
 - **Links:** add `links: [{ label: 'Source code', href: 'https://...' }]` to a project.
 
 ## Run it locally

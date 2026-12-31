@@ -16,6 +16,16 @@ export type Entry = {
   links?: Link[]
 }
 
+/** A project shown large. The first one in `featured` sits right under the top photo. */
+export type CaseStudy = Entry & {
+  /** Short measured facts: [value, what it is]. */
+  facts?: [string, string][]
+  /** Longer write-up: [heading, text]. */
+  story?: [string, string][]
+  /** A silent clip in public/video. `poster` is an image path. */
+  video?: { src: string; poster: string; alt: string }
+}
+
 export const profile = {
   name: 'Muhammad Abiyyu Mufti Hanif',
   shortName: 'Abiyyu Mufti',
@@ -24,6 +34,7 @@ export const profile = {
     'Mechatronics engineer from Bandung, Indonesia, with an Erasmus Mundus master’s degree and seven years of study in Germany, Russia and France. I now lead industrial data projects at CAD-\u2060IT Consultants.',
   interest:
     'My research interest is multi-robot systems: applying advanced control on real robots, and making many robots and connected devices communicate and work together.',
+  cover: { src: 'images/blimp.jpg', alt: 'A red, 2.5-metre airship hovering in a university hall above two small positioning modules on the floor' } satisfies Image,
   photo: { src: 'images/mufti.jpg', alt: 'Portrait of Muhammad Abiyyu Mufti Hanif' } satisfies Image,
   links: [
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/muhammad-abiyyu-mufti-hanif' },
@@ -31,21 +42,61 @@ export const profile = {
   ] satisfies Link[],
 }
 
-export const robotics: Entry[] = [
+// Order here is the order on the page. Move an entry to rearrange.
+export const featured: CaseStudy[] = [
   {
-    title: 'Small blimp with a positioning unit',
-    when: 'Bachelor’s thesis',
+    title: 'A small airship that knows where it is',
+    when: 'Bachelor’s thesis, 2020',
     context: 'Hochschule Karlsruhe, grade 1.0 (German scale, 1.0 best)',
-    text: 'An airship that holds its altitude with PID control and its position with a fuzzy controller. It detects obstacles and locates itself using three anchor points.',
-    tags: ['PID', 'Fuzzy control', 'Positioning'],
+    text: 'I designed and built an indoor helium blimp that holds its altitude, stops for obstacles and flies to a point in the room by itself.',
+    facts: [
+      ['2.5 m', 'long, with 300 litres of helium'],
+      ['±10 cm', 'position accuracy while it stays still'],
+      ['About 50 cm', 'from the target when it navigates by itself'],
+    ],
+    story: [
+      ['The problem', 'The university already had ultrasonic modules that let small drones measure their distance to each other. My task was to build an airship from scratch and make it find its own position with them.'],
+      ['What I built', 'The 3D-printed gondola and motor mounts, a custom circuit board around an Arduino Nano 33 IoT, and the flight software with six modes, from manual to fully automatic. A PID controller holds the altitude. Fuzzy controllers handle braking and navigation.'],
+      ['A new way to locate it', 'The earlier method used two anchor points. I proposed and tested one with three, which gives the position from the three measured distances.'],
+      ['What did not work well', 'The faster it flies, the less accurate the position gets, because the three distances are measured one after another. It also does not turn exactly around its gondola, and one front sensor sees few obstacles. I recommended a Kalman filter and a camera or lidar as next steps.'],
+    ],
+    video: { src: 'video/blimp-flight.mp4', poster: 'images/blimp-flight.jpg', alt: 'The airship in flight, then flying above the anchor modules on the floor' },
+    images: [
+      { src: 'images/blimp-gondola.jpg', alt: 'Red 3D-printed gondola carrying the electronics and ultrasonic sensors' },
+      { src: 'images/blimp-board.jpg', alt: 'Green custom circuit board labelled for the airship, without its microcontroller' },
+    ],
+    tags: ['PID', 'Fuzzy control', 'Arduino', 'PCB design', '3D printing', 'Ultrasonic positioning'],
   },
   {
-    title: 'Flight simulation in ROS and Gazebo',
+    title: 'Surface-to-surface missile simulation in ROS and Gazebo',
     when: 'Master’s thesis, 2022',
-    context: 'ENSMM Besançon, grade 17 / 20',
-    text: 'A MATLAB model of aerodynamics and control logic, coupled to a Gazebo simulation through ROS 1 nodes in C++.',
-    tags: ['ROS 1', 'Gazebo', 'C++', 'MATLAB'],
+    context: 'ENSMM Besançon with PT Dirgantara Indonesia, grade 17 / 20',
+    text: 'A MATLAB / Simulink model of the aerodynamics and control logic, coupled to a Gazebo simulation through a custom plugin and ROS 1 nodes in C++, and shown flying over terrain worlds. It simulates flight only; the warhead is not modelled.',
+    tags: ['ROS 1', 'Gazebo', 'C++', 'MATLAB / Simulink'],
+    links: [{ label: 'View the code', href: 'https://github.com/AbiyyuMufti/ssm_gazebo' }],
   },
+  {
+    title: 'VR driving simulator',
+    when: 'Nov 2018 – May 2019',
+    context: 'Team of 4, grade 1.0 (German scale, 1.0 best)',
+    text: 'A High-Speed Karlsruhe racing car converted into a virtual-reality simulator for driver training. The final version used a fixed platform.',
+    part: 'The steering-wheel buttons and pedals as an Arduino game controller, and the circuit and PID position control for an AC motor that moved the platform.',
+    images: [{ src: 'images/simulator.jpg', alt: 'Blue formula-style racing car mounted on an aluminium frame with electric motors' }],
+    tags: ['Arduino', 'PID', 'Motor control'],
+  },
+  {
+    title: 'Rotating Swimming Pixel',
+    when: 'Jun 2020 – Aug 2021',
+    context: 'Student research assistant, Hochschule Karlsruhe',
+    text: 'A rolling sphere for water: an RC car inside a ball with an 8×8 LED lamp, controlled over MQTT and Node-RED. A related project ran light shows across sixteen LED modules from a web application.',
+    part: 'For the LED modules, the MQTT protocol on both the microcontroller and web sides, and an energy-saving mode.',
+    images: [{ src: 'images/swimming-pixel.jpg', alt: 'Three clear spheres on stone, each with a small red and orange car and coloured LEDs inside' }],
+    tags: ['ESP32', 'MQTT', 'Node-RED'],
+    links: [{ label: 'View the code', href: 'https://github.com/AbiyyuMufti/RotatingSwimmingPixel' }],
+  },
+]
+
+export const smallerProjects: Entry[] = [
   {
     title: 'Autonomous model car',
     when: 'Oct 2020 – Sep 2021',
@@ -63,29 +114,11 @@ export const robotics: Entry[] = [
     tags: ['ESP32', 'BLE', 'Firmware'],
   },
   {
-    title: 'VR driving simulator',
-    when: 'Nov 2018 – May 2019',
-    context: 'Team of 4, grade 1.0 (German scale, 1.0 best)',
-    text: 'A High-Speed Karlsruhe racing car converted into a virtual-reality simulator for driver training. The final version used a fixed platform.',
-    part: 'The steering-wheel buttons and pedals as an Arduino game controller, and the circuit and PID position control for an AC motor that moved the platform.',
-    tags: ['Arduino', 'PID', 'Motor control'],
-  },
-  {
-    title: 'Rotating Swimming Pixel',
-    when: 'Jun 2020 – Aug 2021',
-    context: 'Student research assistant, Hochschule Karlsruhe',
-    text: 'A rolling sphere for water: an RC car inside a ball with an 8×8 LED lamp, controlled over MQTT and Node-RED. A related project ran light shows across sixteen LED modules from a web application.',
-    part: 'For the LED modules, the MQTT protocol on both the microcontroller and web sides, and an energy-saving mode.',
-    tags: ['ESP32', 'MQTT', 'Node-RED'],
-  },
-]
-
-export const smallerProjects: Entry[] = [
-  {
     title: 'Car navigation in simulation',
     when: '2021',
     text: 'A car in a Gazebo labyrinth, with ROS mapping, localisation and navigation set up so it can build a map and drive through it.',
     tags: ['ROS', 'Gazebo'],
+    links: [{ label: 'View the code', href: 'https://github.com/AbiyyuMufti/AUTOROS' }],
   },
   {
     title: 'Bad-pixel correction',
@@ -158,12 +191,14 @@ export const software: Entry[] = [
     when: '2026',
     text: 'A phone-first household finance app with a monthly plan, a daily spending limit and balance checks against bank apps.',
     tags: ['React', 'TypeScript', 'Supabase'],
+    links: [{ label: 'View the code', href: 'https://github.com/AbiyyuMufti/BubashaFinanceTracker' }],
   },
   {
     title: 'TWLS, ThingWorx Local Service',
     when: '2026',
     text: 'A VS Code extension for editing ThingWorx services as local files, with diffs, stash and a conflict check before every push.',
     tags: ['TypeScript', 'VS Code'],
+    links: [{ label: 'View the code', href: 'https://github.com/AbiyyuMufti/twls' }],
   },
   {
     title: 'Orenji Cashier',
@@ -176,6 +211,7 @@ export const software: Entry[] = [
     when: '2026',
     text: 'Generates draw.io entity-relationship diagrams from a database schema.',
     tags: ['Python'],
+    links: [{ label: 'View the code', href: 'https://github.com/AbiyyuMufti/DrawioERDGenerator' }],
   },
 ]
 

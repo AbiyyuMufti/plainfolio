@@ -2,16 +2,17 @@ import {
   earlierRoles,
   education,
   industry,
+  featured,
   profile,
-  robotics,
   skills,
   smallerProjects,
   software,
+  type CaseStudy,
   type Entry,
 } from './content'
 
 const NAV = [
-  ['Robotics', 'robotics'],
+  ['Projects', 'projects'],
   ['Industry', 'industry'],
   ['Software', 'software'],
   ['Background', 'background'],
@@ -49,13 +50,66 @@ function Details({ entry }: { entry: Entry }) {
   )
 }
 
-function Project({ entry }: { entry: Entry }) {
-  return (
-    <article className="project">
-      <h3>{entry.title}</h3>
+function Feature({ entry }: { entry: CaseStudy }) {
+  const { images = [], facts, story, video, ...rest } = entry
+  const heading = (
+    <div>
+      <h2>{entry.title}</h2>
       <p className="meta">{entry.when}</p>
       {entry.context && <p className="meta">{entry.context}</p>}
-      <Details entry={entry} />
+    </div>
+  )
+  if (!story) {
+    return (
+      <article className={images.length ? 'feature' : 'feature text-only'}>
+        {images.map((image) => (
+          <img key={image.src} src={asset(image.src)} alt={image.alt} loading="lazy" />
+        ))}
+        {heading}
+        <div>
+          <Details entry={rest} />
+        </div>
+      </article>
+    )
+  }
+  return (
+    <article className="case">
+      <div className="wrap">
+        <div className="case-top">
+          {heading}
+          <div>
+            <Details entry={rest} />
+          </div>
+        </div>
+        {facts && (
+          <dl className="facts">
+            {facts.map(([value, label]) => (
+              <div key={label}>
+                <dt>{value}</dt>
+                <dd>{label}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
+        <div className="media">
+          {video && (
+            <video controls muted loop playsInline preload="none" poster={asset(video.poster)} aria-label={video.alt}>
+              <source src={asset(video.src)} type="video/mp4" />
+            </video>
+          )}
+          {images.map((image) => (
+            <img key={image.src} src={asset(image.src)} alt={image.alt} loading="lazy" />
+          ))}
+        </div>
+        <div className="story">
+          {story.map(([title, text]) => (
+            <div key={title}>
+              <h3>{title}</h3>
+              <p>{text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
     </article>
   )
 }
@@ -111,25 +165,24 @@ export default function App() {
         </div>
       </div>
 
-      <main id="main" className="wrap">
-        <p className="interest">{profile.interest}</p>
+      <img className="cover" src={asset(profile.cover.src)} alt={profile.cover.alt} width={2000} height={1125} />
 
-        <section id="robotics">
-          <h2>Robotics and control</h2>
-          <div className="projects">
-            {robotics.map((entry) => (
-              <Project key={entry.title} entry={entry} />
-            ))}
-          </div>
-          <h3 className="sub">Smaller projects</h3>
-          <div className="projects small">
-            {smallerProjects.map((entry) => (
-              <Project key={entry.title} entry={entry} />
-            ))}
-          </div>
-        </section>
+      <main id="main">
+        <div id="projects">
+          {featured.map((entry) =>
+            entry.story ? (
+              <Feature key={entry.title} entry={entry} />
+            ) : (
+              <div className="wrap" key={entry.title}>
+                <Feature entry={entry} />
+              </div>
+            ),
+          )}
+        </div>
 
-        <section id="industry">
+        <p className="wrap interest">{profile.interest}</p>
+
+        <section id="industry" className="wrap">
           <h2>Industrial IoT</h2>
           <p className="lead">
             Client projects as an IoT Application Engineer at CAD-IT Consultants, Bandung, since September 2022.
@@ -139,16 +192,21 @@ export default function App() {
           ))}
         </section>
 
-        <section id="software">
+        <section id="software" className="wrap">
           <h2>Software I made</h2>
-          <div className="projects small">
-            {software.map((entry) => (
-              <Project key={entry.title} entry={entry} />
-            ))}
-          </div>
+          {software.map((entry) => (
+            <Row key={entry.title} entry={entry} />
+          ))}
         </section>
 
-        <section id="background">
+        <section id="more" className="wrap">
+          <h2>More projects</h2>
+          {smallerProjects.map((entry) => (
+            <Row key={entry.title} entry={entry} />
+          ))}
+        </section>
+
+        <section id="background" className="wrap">
           <h2>Background</h2>
           <h3 className="sub">Education</h3>
           {education.map((item) => (
